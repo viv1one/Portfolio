@@ -13,11 +13,26 @@ const fontSans = FontSans({
   variable: "--font-sans",
 })
 
+const siteUrl = "https://viv1.vercel.app";
+
 export const metadata: Metadata = {
   title: "Vivek Kumar — Portfolio",
   description: "Full-stack developer & AI/ML enthusiast. Explore my projects, experience, and technical blog.",
   icons: "/favicon.ico",
-  metadataBase: new URL("https://vivekkumar.dev"),
+  metadataBase: new URL(siteUrl),
+  applicationName: "Vivek Kumar",
+  openGraph: {
+    siteName: "Vivek Kumar",
+    type: "website",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Vivek Kumar",
+  alternateName: ["Vivek Kumar Portfolio", "viv1.vercel.app"],
+  url: `${siteUrl}/`,
 };
 
 export default function RootLayout({
@@ -29,9 +44,11 @@ export default function RootLayout({
     
     <html lang="en" suppressHydrationWarning={true}>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-<meta property="og:site_name" content="Vivek Kumar" />
-      </head>
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+  />
+</head>
       <body
         className={cn(
           "min-h-full bg-background font-sans antialiased overflow-y-scroll no-scrollbar",
