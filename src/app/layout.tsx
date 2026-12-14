@@ -30,6 +30,16 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning={true}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
+<meta property="og:site_name" content="Vivek Kumar" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Vivek Kumar",
+  "alternateName": ["Vivek Kumar Portfolio", "viv1.vercel.app"],
+  "url": "https://viv1.vercel.app/"
+}
+</script>
       </head>
       <body
         className={cn(
